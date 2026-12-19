@@ -1,210 +1,275 @@
-Expense Tracker
-A full-stack web application for recording, organizing, and managing
-everyday expenses. The application uses React for the frontend,
-Java and Spring Boot for the backend REST API, and MySQL for
-data persistence.
+# 💰 Expense Tracker
 
-The project demonstrates how a frontend application communicates with a
-backend service and performs CRUD (Create, Read, Update, and Delete)
-operations on a relational database.
-Features
-- Create expenses with details such as title, description, amount,
-  category, payment mode, date, merchant, and location.
-- View all expenses in a structured list.
-- View expense details using an individual expense record.
-- Filter expenses by category.
-- Update expenses when information changes.
-- Delete expenses with a confirmation prompt.
-- View expense summary information, including the record count and
-  total amount for the displayed list.
-- User feedback states for loading, success, empty results, and
-  errors.
-- REST API integration between the React frontend and Spring Boot
-  backend using Axios.
-Technology Stack
-  Layer                        Technologies
-  Frontend                     React 18, JavaScript, HTML5, CSS3
-Frontend tooling             Vite
-Routing                      React Router DOM
-HTTP client                  Axios
-Backend                      Java 25, Spring Boot 4.2
-Persistence                  Spring Data JPA, Hibernate
-Database                     MySQL
-Build tool                   Maven
-Supporting libraries/tools   Lombok, Spring Boot DevTools
-Application Architecture
-The application follows a layered full-stack architecture:
-1. React frontend -- Displays the user interface, forms, expense
-   list, and expense details.
-2. Axios -- Sends HTTP requests from the frontend to the backend.
-3. REST controller -- Receives API requests and connects them to
-   the service layer.
-4. Service layer -- Handles the application's expense-management
-   operations.
-5. Spring Data JPA repository -- Performs database access.
-6. MySQL database -- Stores the expense records.
-Request flow
-User
-  |
-  v
-React Frontend
-  |
-  | HTTP requests (Axios)
-  v
-Spring Boot REST API
-  |
-  v
-Controller
-  |
-  v
-Service Layer
-  |
-  v
-Spring Data JPA Repository
-  |
-  v
-MySQL Database
-Project Structure
+<p align="center">
+  A full-stack web application to record, manage, and track everyday expenses.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-25-orange?logo=openjdk" alt="Java 25" />
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.2-brightgreen?logo=springboot" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React 18" />
+  <img src="https://img.shields.io/badge/Vite-Frontend-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
+</p>
+
+## 📌 Project Overview
+
+Expense Tracker is a full-stack web application developed to simplify everyday expense management. It allows users to create, view, update, delete, and filter expense records through an interactive user interface.
+
+The frontend is developed using **React** and **Vite**, while the backend is built with **Java and Spring Boot**. Expense data is stored in a **MySQL** database using Spring Data JPA and Hibernate.
+
+## ✨ Features
+
+- ➕ Add new expense records.
+- 📋 View all recorded expenses.
+- 🔍 View individual expense details.
+- 🏷️ Filter expenses by category.
+- ✏️ Update existing expense records.
+- 🗑️ Delete expense records with confirmation.
+- 📊 Display expense count and total amount.
+- ⚡ Handle loading, success, empty, and error states.
+- 🔗 Connect frontend and backend using REST APIs.
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, JavaScript, HTML5, CSS3 |
+| Frontend Tool | Vite |
+| Routing | React Router DOM |
+| HTTP Client | Axios |
+| Backend | Java 25, Spring Boot 4.2 |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL |
+| Build Tool | Maven |
+| Supporting Tools | Lombok, Spring Boot DevTools |
+
+## 🏗️ Application Architecture
+
+The application follows a frontend-backend architecture.
+
+```text
+        React Frontend
+              |
+              | HTTP Requests (Axios)
+              |
+        Spring Boot REST API
+              |
+           Controller
+              |
+            Service
+              |
+          Repository
+              |
+          MySQL Database
+```
+
+### 🔄 Request Flow
+
+1. The user performs an operation through the React interface.
+2. Axios sends an HTTP request to the Spring Boot backend.
+3. The Controller receives and processes the request.
+4. The Service layer handles the application logic.
+5. The Repository interacts with the MySQL database.
+6. The response is returned to the frontend and displayed to the user.
+
+## 📂 Project Structure
+
+```text
 Expense-Tracker/
+│
 ├── expencetracker/
 │   └── expencetracker/
-│       ├── mvnw
-│       ├── mvnw.cmd
+│       ├── src/
+│       │   └── main/
+│       │       ├── java/
+│       │       │   └── com/rakesh/expensetracker/
+│       │       │       ├── controller/
+│       │       │       │   └── ExpenseController.java
+│       │       │       ├── model/
+│       │       │       │   └── ExpenseTracker.java
+│       │       │       ├── repo/
+│       │       │       │   └── ExpenseTrackerRepo.java
+│       │       │       ├── service/
+│       │       │       │   ├── ExpenseTrackerService.java
+│       │       │       │   └── ExpenseTrackerServiceImpl.java
+│       │       │       └── ExpensetrackerApplication.java
+│       │       │
+│       │       └── resources/
+│       │           └── application.properties
+│       │
 │       ├── pom.xml
-│       └── src/
-│           └── main/
-│               ├── java/com/rakesh/expensetracker/
-│               │   ├── ExpensetrackerApplication.java
-│               │   ├── controller/
-│               │   │   └── ExpenseController.java
-│               │   ├── model/
-│               │   │   └── ExpenseTracker.java
-│               │   ├── repo/
-│               │   │   └── ExpenseTrackerRepo.java
-│               │   └── service/
-│               │       ├── ExpenseTrackerService.java
-│               │       └── ExpenseTrackerServiceImpl.java
-│               └── resources/
-│                   └── application.properties
+│       ├── mvnw
+│       └── mvnw.cmd
 │
 └── expense-tracker-frontend/
+    ├── src/
+    │   ├── api/
+    │   │   ├── axiosInstance.js
+    │   │   └── expenseApi.js
+    │   ├── components/
+    │   │   ├── ExpenseForm.jsx
+    │   │   └── Navbar.jsx
+    │   ├── pages/
+    │   │   ├── CreateExpensePage.jsx
+    │   │   ├── EditExpensePage.jsx
+    │   │   ├── ExpenseDetailPage.jsx
+    │   │   └── ExpenseListPage.jsx
+    │   ├── App.jsx
+    │   ├── index.css
+    │   └── main.jsx
+    │
     ├── package.json
-    ├── vite.config.js
-    └── src/
-        ├── api/
-        │   ├── axiosInstance.js
-        │   └── expenseApi.js
-        ├── components/
-        │   ├── ExpenseForm.jsx
-        │   └── Navbar.jsx
-        ├── pages/
-        │   ├── CreateExpensePage.jsx
-        │   ├── EditExpensePage.jsx
-        │   ├── ExpenseDetailPage.jsx
-        │   └── ExpenseListPage.jsx
-        ├── App.jsx
-        ├── index.css
-        └── main.jsx
-REST API
-The backend API base URL is:
-http://localhost:7777/expense
-  HTTP Method   Endpoint                       Description
-  POST        /create                      Create a new expense
-GET         /getExpenses                 Retrieve all expenses
-GET         /getExpense/{expenseId}      Retrieve an expense by ID
-GET         /getExpense/cat/{category}   Retrieve expenses by category
-PUT         /update/{expenseId}          Update an existing expense
-DELETE      /del/{expenseId}             Delete an expense
-GET         /hello                       Check the backend response
-Example expense request
-The following is an example JSON payload for creating or updating an
-expense:
-{
-  "title": "Lunch",
-  "description": "Lunch with colleagues",
-  "amount": 250.00,
-  "category": "Food",
-  "paymentMode": "UPI",
-  "expenseDate": "2026-12-19",
-  "merchantName": "Example Restaurant",
-  "location": "Hyderabad"
-}
-The paymentMode value should match one of the values defined in the
-backend PaymentMode enum.
+    └── vite.config.js
+```
 
-Getting Started
-Follow these steps to run the application locally.
-Prerequisites
-Make sure the following are installed:
-- JDK 25
-- MySQL Server
+## 🔌 REST API Endpoints
+
+**Base URL:** `http://localhost:7777/expense`
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/create` | Create a new expense |
+| `GET` | `/getExpenses` | Retrieve all expenses |
+| `GET` | `/getExpense/{expenseId}` | Retrieve an expense by ID |
+| `GET` | `/getExpense/cat/{category}` | Retrieve expenses by category |
+| `PUT` | `/update/{expenseId}` | Update an existing expense |
+| `DELETE` | `/del/{expenseId}` | Delete an expense |
+| `GET` | `/hello` | Check the backend response |
+
+## ⚙️ Installation and Setup
+
+### 1️⃣ Prerequisites
+
+Make sure the following software is installed:
+
+- Java Development Kit (JDK 25)
 - Node.js and npm
-- Git
-1. Clone the repository
+- MySQL Server
+- Maven (or use the included Maven Wrapper)
+- Visual Studio Code or IntelliJ IDEA
+
+### 2️⃣ Clone the Repository
+
+```bash
 git clone https://github.com/Rakeshcodes7/Expense-Tracker.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd Expense-Tracker
-2. Set up the MySQL database
-Start MySQL and create the database:
+```
+
+### 3️⃣ Configure the MySQL Database
+
+Create a database in MySQL:
+
+```sql
 CREATE DATABASE Bootstrap;
-The backend entity is mapped to the expensetracker81 table. With
-Hibernate schema update enabled, the table can be created or updated
-when the backend starts.
-3. Configure the backend database connection
-Open the backend configuration file:
-expencetracker/expencetracker/src/main/resources/application.properties
-Configure the database connection using environment variables. The
-relevant properties should look like this:
-spring.application.name=expencetracker
-server.port=7777
+```
 
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/Bootstrap}
-spring.datasource.username=${DB_USERNAME:root}
+Configure the database connection in the backend `application.properties` file.
+
+For security, provide your database password through an environment variable instead of committing credentials to GitHub.
+
+Example:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/Bootstrap
+spring.datasource.username=root
 spring.datasource.password=${DB_PASSWORD}
+```
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-Set the environment variables for your local MySQL setup before starting
-the backend. For example, in Windows PowerShell:
+Set the environment variable before starting the backend.
+
+**Windows PowerShell:**
+
+```powershell
 $env:DB_PASSWORD="your_mysql_password"
-You can also set DB_URL and DB_USERNAME if your local database
-settings are different. Do not commit real database passwords, API keys,
-or other secrets to GitHub.
-4. Run the Spring Boot backend
-Open a terminal and move to the backend directory:
-cd expencetracker/expencetracker
-Run the application on Windows:
-.\mvnw.cmd spring-boot:run
-On macOS or Linux:
-./mvnw spring-boot:run
-The backend starts at:
-http://localhost:7777
-The project includes Maven Wrapper scripts, so a separate Maven
-installation is not required.
-5. Configure and run the React frontend
-Open a second terminal from the repository root:
-cd expense-tracker-frontend
-Create a .env file inside the expense-tracker-frontend directory
-with:
-VITE_API_BASE_URL=http://localhost:7777/expense
-Install the frontend dependencies:
-npm install
-Start the Vite development server:
-npm run dev
-Open the frontend in your browser:
-http://localhost:5173
-The backend CORS configuration allows the local frontend origins
-http://localhost:5173 and http://localhost:3000.
-Frontend Routes
-  Route                   Purpose
-  /                     View and filter expenses
-/create               Create a new expense
-/expense/:expenseId   View an individual expense
-/edit/:expenseId      Edit an existing expense
-Author
-Rakesh
+```
 
-GitHub: Rakeshcodes7
-This project was built as a hands-on full-stack development project to
-practise React UI development, REST API integration, Java backend
-development, and relational database operations.
+### 4️⃣ Run the Backend
+
+Open a terminal and navigate to the backend directory:
+
+```bash
+cd expencetracker/expencetracker
+```
+
+Run the Spring Boot application:
+
+**Windows:**
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+The backend runs at:
+
+```text
+http://localhost:7777
+```
+
+### 5️⃣ Run the Frontend
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd expense-tracker-frontend
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+## 🧭 Frontend Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | View and filter expenses |
+| `/create` | Create a new expense |
+| `/expense/:expenseId` | View an individual expense |
+| `/edit/:expenseId` | Edit an existing expense |
+
+## 🎯 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Building RESTful APIs using Spring Boot.
+- Developing frontend components using React.
+- Connecting frontend applications with backend APIs using Axios.
+- Performing CRUD operations.
+- Integrating MySQL with Spring Data JPA and Hibernate.
+- Organizing backend code using Controller, Service, and Repository layers.
+- Managing frontend routing with React Router DOM.
+- Working with Git and GitHub for version control.
+
+## 👨‍💻 Author
+
+**Rakesh Aavuladhoddi**
+
+Java Full Stack Developer | Java | Spring Boot | React | MySQL
+
+- GitHub: [Rakeshcodes7](https://github.com/Rakeshcodes7)
+- Repository: [Expense Tracker](https://github.com/Rakeshcodes7/Expense-Tracker)
+
+---
+
+<p align="center">
+  ⭐ If you find this project useful, consider giving it a star!
+</p>
