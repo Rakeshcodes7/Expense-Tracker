@@ -261,7 +261,7 @@ Through this project, I gained practical experience in:
 
 ## 👨‍💻 Author
 
-**Rakesh Aavuladhoddi**
+**Rakesh A**
 
 Java Full Stack Developer | Java | Spring Boot | React | MySQL
 
